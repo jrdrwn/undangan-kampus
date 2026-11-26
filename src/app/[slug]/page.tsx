@@ -55,6 +55,7 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       locale: "id_ID",
+      url: `/${slug}`,
       title,
       description,
       ...(ogImage ? { images: [{ url: ogImage, alt: title }] } : {}),

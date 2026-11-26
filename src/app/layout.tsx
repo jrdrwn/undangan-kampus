@@ -35,6 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "id_ID",
+    url: "/",
     siteName: "Undangan Digital Acara Kampus",
     title: "Undangan Digital Acara Kampus — Wisuda, Sempro, Semhas & Sidang Akhir",
     description:
