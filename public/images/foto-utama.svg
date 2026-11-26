@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1125" role="img" aria-label="Contoh Foto Utama">
+  <defs>
+    <linearGradient id="studio" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EDE7DC"/>
+      <stop offset="55%" stop-color="#E3DACB"/>
+      <stop offset="100%" stop-color="#D5C9B6"/>
+    </linearGradient>
+    <radialGradient id="light" cx="50%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#FAF7F1" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#D5C9B6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="1125" fill="url(#studio)"/>
+  <rect width="900" height="1125" fill="url(#light)"/>
+  <rect x="44" y="44" width="812" height="1037" fill="none" stroke="#1B324D" stroke-opacity="0.18" stroke-width="1.5"/>
+  <path d="M 165,860 L 165,430 A 285,285 0 0 1 735,430 L 735,860 Z" fill="#F7F4EE" fill-opacity="0.45" stroke="#9A7B4F" stroke-opacity="0.4" stroke-width="1.5"/>
+  <circle cx="450" cy="405" r="92" fill="none" stroke="#1B324D" stroke-opacity="0.28" stroke-width="1.5"/>
+  <path d="M 320,660 C 335,560 390,525 450,525 C 510,525 565,560 580,660" fill="none" stroke="#1B324D" stroke-opacity="0.28" stroke-width="1.5"/>
+  <line x1="360" y1="735" x2="540" y2="735" stroke="#9A7B4F" stroke-opacity="0.6" stroke-width="1"/>
+  <text x="450" y="795" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="34" fill="#16181D">Potret Utama</text>
+  <text x="450" y="838" text-anchor="middle" font-family="system-ui, sans-serif" letter-spacing="4" font-size="15" fill="#5A5E66">PUBLIC / IMAGES / FOTO-UTAMA.SVG</text>
+  <text x="450" y="960" text-anchor="middle" font-family="system-ui, sans-serif" letter-spacing="3" font-size="14" fill="#72767F">GANTI DENGAN FOTO POTRET ANDA (RASIO 4:5)</text>
+</svg>

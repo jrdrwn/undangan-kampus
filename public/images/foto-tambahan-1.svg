@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Contoh Foto Tambahan 1">
+  <rect width="800" height="1000" fill="#EAE3D6"/>
+  <rect x="36" y="36" width="728" height="928" fill="none" stroke="#1B324D" stroke-opacity="0.16" stroke-width="1.5"/>
+  <g stroke="#1B324D" stroke-opacity="0.32" stroke-width="1.5" fill="none">
+    <path d="M220,540 L220,370 L400,285 L580,370 L580,540"/>
+    <line x1="180" y1="540" x2="620" y2="540"/>
+    <line x1="290" y1="380" x2="290" y2="540"/>
+    <line x1="363" y1="380" x2="363" y2="540"/>
+    <line x1="437" y1="380" x2="437" y2="540"/>
+    <line x1="510" y1="380" x2="510" y2="540"/>
+  </g>
+  <line x1="330" y1="630" x2="470" y2="630" stroke="#9A7B4F" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="400" y="690" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="30" fill="#16181D">Suasana Kampus</text>
+  <text x="400" y="732" text-anchor="middle" font-family="system-ui, sans-serif" letter-spacing="3.5" font-size="14" fill="#6A6D73">FOTO TAMBAHAN 01</text>
+</svg>
