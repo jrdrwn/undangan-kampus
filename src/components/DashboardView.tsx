@@ -189,7 +189,7 @@ export default function DashboardView({
     }
     if (accessInput.trim() !== expected) {
       setAuthError(
-        `Kode akses tidak cocok. Periksa kembali kode di data/acara/${eventSlug}.js.`
+        "PIN akses tidak cocok. Periksa kembali PIN yang Anda buat saat aktivasi, atau hubungi admin WhatsApp jika lupa."
       );
       return;
     }

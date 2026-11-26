@@ -83,11 +83,15 @@ export default async function EventPage({
   const sp = await searchParams;
   const rawTo = Array.isArray(sp.to) ? sp.to[0] : sp.to;
   const guestName = typeof rawTo === "string" ? rawTo : "";
-  const storageMode = getServerStorageMode();
+  const cleanSlug = slug.trim().toLowerCase();
+  // Demo bawaan (contoh-*) selalu pakai storage lokal browser agar data uji coba pengunjung tidak mencemari Google Sheets publik
+  const storageMode = cleanSlug.startsWith("contoh-")
+    ? "local"
+    : getServerStorageMode();
 
   return (
     <InvitationView
-      eventSlug={slug.trim().toLowerCase()}
+      eventSlug={cleanSlug}
       acara={acara}
       guestNameFromUrl={guestName}
       storageMode={storageMode}

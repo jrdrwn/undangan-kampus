@@ -39,6 +39,36 @@ interface CatalogShowcaseProps {
   events: CatalogEventItem[];
 }
 
+const ADMIN_WA = "6285935308118";
+const ADMIN_WA_DISPLAY = "0859-3530-8118";
+const PRICING = {
+  biasa: "Rp 29.000",
+  plus: "Rp 49.000",
+};
+
+const FAQ_ITEMS = [
+  {
+    q: "Apa bedanya kode lisensi dan PIN 123456?",
+    a: "PIN 123456 hanya dipakai untuk mencoba halaman demo dashboard di contoh undangan. Untuk membuat undangan baru di halaman /buat, kamu perlu kode lisensi unik (format BIASA-XXXX-XXXX atau PLUS-XXXX-XXXX) yang dikirim setelah order di Lynk.id.",
+  },
+  {
+    q: "Bagaimana cara pasang foto dan lagu latar sendiri?",
+    a: "Cukup tempel link foto Google Drive (pastikan akses file diset Siapa saja yang memiliki link dapat melihat) atau URL gambar langsung. Untuk lagu latar, tempel link file MP3 atau link audio Google Drive di halaman /buat.",
+  },
+  {
+    q: "Bagaimana kalau ada salah ketik tanggal, jam, atau nama setelah link jadi?",
+    a: "Langsung hubungi admin lewat WhatsApp di bawah dengan menyebutkan link undangan kamu. Perubahan data akan segera dibantu perbarui.",
+  },
+  {
+    q: "Apakah tamu bisa buka undangan tanpa install aplikasi?",
+    a: "Bisa. Undangan dibuka langsung dari browser HP lewat link WhatsApp dan tetap ringan bahkan saat sinyal kurang stabil.",
+  },
+  {
+    q: "Kode lisensi saya tidak terbaca atau error, harus hubungi ke mana?",
+    a: `Langsung chat WhatsApp admin di ${ADMIN_WA_DISPLAY} sambil menyertakan bukti order Lynk.id agar segera dicek dan dibantu.`,
+  },
+];
+
 const THEME_LIST: ThemeKey[] = ["terang-resmi", "gelap-resmi", "kampus-hangat"];
 
 const EVENT_HIGHLIGHTS: Record<string, string> = {
@@ -116,7 +146,10 @@ export default function CatalogShowcase({ events }: CatalogShowcaseProps) {
               Pilihan Tema
             </a>
             <a href="#paket" className="hover:opacity-70">
-              Paket
+              Harga &amp; Paket
+            </a>
+            <a href="#faq" className="hover:opacity-70">
+              FAQ
             </a>
           </nav>
 
@@ -655,7 +688,12 @@ export default function CatalogShowcase({ events }: CatalogShowcaseProps) {
                 borderColor: "var(--border)",
               }}
             >
-              <p className="micro-label">Paket Biasa</p>
+              <div className="flex items-baseline justify-between gap-2">
+                <p className="micro-label">Paket Biasa</p>
+                <span className="font-editorial text-2xl font-semibold">
+                  {PRICING.biasa}
+                </span>
+              </div>
               <h3 className="font-editorial mt-2 text-2xl font-normal">
                 Link Undangan Siap Sebar
               </h3>
@@ -708,12 +746,20 @@ export default function CatalogShowcase({ events }: CatalogShowcaseProps) {
                 borderColor: "var(--cover-accent)",
               }}
             >
-              <p
-                className="text-[11px] font-semibold tracking-[0.2em] uppercase"
-                style={{ color: "var(--cover-accent)" }}
-              >
-                Paket Plus
-              </p>
+              <div className="flex items-baseline justify-between gap-2">
+                <p
+                  className="text-[11px] font-semibold tracking-[0.2em] uppercase"
+                  style={{ color: "var(--cover-accent)" }}
+                >
+                  Paket Plus
+                </p>
+                <span
+                  className="font-editorial text-2xl font-semibold"
+                  style={{ color: "var(--cover-accent)" }}
+                >
+                  {PRICING.plus}
+                </span>
+              </div>
               <h3 className="font-editorial mt-2 text-2xl font-normal">
                 Undangan + Dashboard Tamu
               </h3>
@@ -756,9 +802,16 @@ export default function CatalogShowcase({ events }: CatalogShowcaseProps) {
                   color: "var(--cover-btn-text)",
                 }}
               >
-                <span>Coba Dashboard (Kode: 123456)</span>
+                <span>Buka Demo Dashboard</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
+              <p
+                className="mt-2.5 text-center text-[11px]"
+                style={{ color: "var(--cover-muted)" }}
+              >
+                PIN demo dashboard: <strong>123456</strong> (khusus coba
+                dashboard, bukan kode lisensi /buat)
+              </p>
             </div>
           </div>
         </div>
@@ -811,15 +864,71 @@ export default function CatalogShowcase({ events }: CatalogShowcaseProps) {
         </div>
       </section>
 
+      {/* SECTION 6: FAQ */}
+      <section
+        id="faq"
+        className="border-t py-16 sm:py-20"
+        style={{
+          backgroundColor: "var(--bg-surface)",
+          borderColor: "var(--hairline)",
+        }}
+      >
+        <div className="mx-auto max-w-3xl px-5 sm:px-8">
+          <div className="text-center">
+            <p className="micro-label">Pertanyaan Umum</p>
+            <h2 className="font-editorial mt-2 text-2xl font-normal sm:text-3xl">
+              Hal yang sering ditanyakan pembeli.
+            </h2>
+          </div>
+
+          <dl
+            className="mt-9 divide-y border-y"
+            style={{ borderColor: "var(--hairline)" }}
+          >
+            {FAQ_ITEMS.map((item) => (
+              <div
+                key={item.q}
+                className="py-5"
+                style={{ borderColor: "var(--hairline)" }}
+              >
+                <dt className="font-editorial text-lg font-medium">{item.q}</dt>
+                <dd
+                  className="mt-2 text-sm leading-relaxed"
+                  style={{ color: "var(--text-secondary)" }}
+                >
+                  {item.a}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
       {/* FOOTER */}
       <footer
-        className="border-t py-8 text-center text-xs"
+        className="border-t px-5 py-10 text-center text-xs"
         style={{
           borderColor: "var(--hairline)",
           color: "var(--text-muted)",
         }}
       >
-        <p>Undangan Digital Acara Kampus: Wisuda, Sempro, Semhas, dan Sidang Akhir.</p>
+        <p className="font-medium" style={{ color: "var(--text-primary)" }}>
+          Undangan Digital Acara Kampus: Wisuda, Sempro, Semhas, dan Sidang Akhir.
+        </p>
+        <p className="mt-2">
+          Butuh bantuan aktivasi kode lisensi atau mau tanya dulu?{" "}
+          <a
+            href={`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(
+              "Halo kak, saya mau tanya soal Undangan Digital Kampus."
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold underline underline-offset-4"
+            style={{ color: "var(--accent)" }}
+          >
+            Chat WhatsApp Admin ({ADMIN_WA_DISPLAY})
+          </a>
+        </p>
       </footer>
     </div>
   );

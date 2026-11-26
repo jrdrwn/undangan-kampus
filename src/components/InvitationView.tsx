@@ -138,13 +138,6 @@ export default function InvitationView({
 
   const handleOpenInvitation = () => {
     setIsUnsealing(true);
-    if (audioUrl && audioRef.current) {
-      audioRef.current.volume = 0.55;
-      audioRef.current
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
-    }
     window.setTimeout(() => {
       setIsOpened(true);
       setIsUnsealing(false);
@@ -156,6 +149,7 @@ export default function InvitationView({
     const audio = audioRef.current;
     if (!audio || !audioUrl) return;
     if (audio.paused) {
+      audio.volume = 0.55;
       audio
         .play()
         .then(() => setIsPlaying(true))
@@ -243,12 +237,15 @@ export default function InvitationView({
   };
 
   const handleShareWhatsApp = () => {
-    const url = typeof window !== "undefined" ? window.location.href : "";
+    const cleanUrl =
+      typeof window !== "undefined"
+        ? `${window.location.origin}${window.location.pathname}`
+        : "";
     const text = `Halo, berikut tautan ${meta.label} ${displayName}.${
       hasText(acara.detail.tanggalTeks)
         ? `\nTanggal: ${acara.detail.tanggalTeks}`
         : ""
-    }\n\nBuka undangan di sini:\n${url}`;
+    }\n\nBuka undangan di sini:\n${cleanUrl}`;
     window.open(
       `https://wa.me/?text=${encodeURIComponent(text)}`,
       "_blank",

@@ -25,7 +25,7 @@ const acara = {
     sesiWisuda: "",
     tempat: "Gedung Fakultas Teknik",
     ruangSidang: "Ruang Seminar 204, Gedung Fakultas Teknik",
-    linkRuangOnline: "https://meet.google.com/",
+    linkRuangOnline: "",
     alamat: "Jl. Contoh Kampus Barat No. 5, Kota Contoh",
     googleMapsUrl: "https://maps.google.com/?q=Universitas+Indonesia",
   },

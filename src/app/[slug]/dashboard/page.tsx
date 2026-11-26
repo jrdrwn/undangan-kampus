@@ -67,7 +67,10 @@ export default async function EventDashboardPage({
     );
   }
 
-  const storageMode = getServerStorageMode();
+  // Demo bawaan (contoh-*) selalu pakai storage lokal browser agar tidak tercampur antar pengunjung
+  const storageMode = cleanSlug.startsWith("contoh-")
+    ? "local"
+    : getServerStorageMode();
   return (
     <DashboardView
       eventSlug={cleanSlug}

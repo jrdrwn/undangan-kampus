@@ -37,8 +37,8 @@ const acara = {
     abstrak:
       "Penelitian ini memaparkan hasil survei dan pengujian terhadap faktor kecepatan layanan, kemudahan transaksi, dan kejelasan informasi pada layanan digital UMKM.",
     tautanDokumen: {
-      label: "Buka Slide Presentasi & Ringkasan Hasil",
-      url: "https://drive.google.com/",
+      label: "Buka Ringkasan Hasil & Slide (Contoh)",
+      url: "/contoh-dokumen-hasil.html",
     },
     pembimbing: [
       {
@@ -81,9 +81,16 @@ const acara = {
   },
 
   amplopDigital: {
-    aktif: false,
-    catatan: "",
-    rekening: [],
+    aktif: true,
+    catatan:
+      "Kehadiran dan doa Anda sudah sangat berarti. Jika berkenan mengirimkan tanda kasih, dapat melalui rekening berikut:",
+    rekening: [
+      {
+        bank: "Bank Contoh (BNI)",
+        nomor: "0987-6543-21",
+        atasNama: "Contoh Nama Peneliti",
+      },
+    ],
   },
 
   dashboard: {

@@ -14,6 +14,17 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (code === "123456") {
+      return NextResponse.json(
+        {
+          valid: false,
+          error:
+            "123456 adalah PIN untuk mencoba demo dashboard, bukan kode lisensi. Kode lisensi berformat BIASA-XXXX-XXXX atau PLUS-XXXX-XXXX yang dikirim setelah order di Lynk.id.",
+        },
+        { status: 400 }
+      );
+    }
+
     if (getSheetsWebAppUrl()) {
       const result = await sheetsGet<{
         valid: boolean;

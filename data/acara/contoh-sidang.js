@@ -37,8 +37,8 @@ const acara = {
     abstrak:
       "Tugas akhir ini membahas perancangan, implementasi, dan evaluasi aplikasi web undangan acara kampus yang ringan di perangkat seluler serta mudah dikelola.",
     tautanDokumen: {
-      label: "Lihat Ringkasan Tugas Akhir (PDF)",
-      url: "https://drive.google.com/",
+      label: "Lihat Ringkasan Tugas Akhir (Contoh)",
+      url: "/contoh-dokumen-hasil.html",
     },
     pembimbing: [
       {

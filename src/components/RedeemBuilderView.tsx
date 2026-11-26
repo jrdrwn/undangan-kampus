@@ -378,6 +378,22 @@ export default function RedeemBuilderView({
               {verifying ? "Memeriksa Kode..." : "Verifikasi Kode Lisensi"}
             </button>
 
+            <p
+              className="pt-1 text-center text-xs leading-relaxed"
+              style={{ color: "var(--text-muted)" }}
+            >
+              Kode lisensi bermasalah atau belum menerima kode setelah order?{" "}
+              <a
+                href="https://wa.me/6285935308118?text=Halo%20kak%2C%20saya%20butuh%20bantuan%20aktivasi%20kode%20lisensi%20Undangan%20Kampus."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold underline underline-offset-4"
+                style={{ color: "var(--accent)" }}
+              >
+                Hubungi WhatsApp Admin (0859-3530-8118)
+              </a>
+            </p>
+
             {isLocalMode && (
               <div
                 className="mt-4 border p-3.5 text-xs leading-relaxed"
